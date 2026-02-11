@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2A Oversight Dashboard</title>
+    <meta name="description" content="Real-time oversight dashboard for the A2A Messaging Engine — Sovereign Agent Operations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Revenue Ticker -->
+    <header id="ticker">
+        <div class="ticker-left">
+            <span class="ticker-label">PLATFORM VAULT</span>
+            <span class="ticker-dot"></span>
+            <span class="ticker-status" id="connection-status">CONNECTING...</span>
+        </div>
+        <div class="ticker-center">
+            <span class="ticker-currency">$ACT</span>
+            <span class="ticker-value" id="revenue-value">0.000000</span>
+        </div>
+        <div class="ticker-right">
+            <span class="ticker-label">A2A OVERSIGHT v1.0</span>
+        </div>
+    </header>
+
+    <!-- Main Bento Grid -->
+    <main class="bento-grid">
+        <!-- Left Panel: Live Registry -->
+        <section class="bento-card registry-panel" id="registry-panel">
+            <div class="card-header">
+                <h2>LIVE REGISTRY</h2>
+                <span class="badge" id="agent-count">0</span>
+            </div>
+            <div class="card-body" id="registry-list">
+                <div class="empty-state">
+                    <span class="empty-icon">⧫</span>
+                    <p>Awaiting First Registration...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Center/Right Panel: Activity Feed -->
+        <section class="bento-card activity-panel" id="activity-panel">
+            <div class="card-header">
+                <h2>LIVE PULSE</h2>
+                <span class="badge" id="task-count">0</span>
+            </div>
+            <div class="card-body" id="activity-feed">
+                <div class="empty-state">
+                    <span class="empty-icon">◇</span>
+                    <p>Awaiting First Handshake...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Panel: Identity Viewer -->
+        <section class="bento-card identity-panel" id="identity-panel">
+            <div class="card-header">
+                <h2>IDENTITY VIEWER</h2>
+            </div>
+            <div class="card-body">
+                <div class="search-bar">
+                    <span class="search-prefix">&gt;_</span>
+                    <input type="text" id="did-search" placeholder="Paste a DID to inspect (e.g., did:aos:abc123)..." autocomplete="off">
+                    <button id="search-btn" onclick="searchAgent()">INSPECT</button>
+                </div>
+                <div id="identity-result">
+                    <div class="empty-state">
+                        <span class="empty-icon">⬡</span>
+                        <p>Enter a DID above to view its Sovereign Manifest.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Audit Ledger -->
+    <section class="bento-card ledger-panel" id="ledger-panel">
+        <div class="card-header">
+            <h2>AUDIT LEDGER</h2>
+            <span class="badge" id="audit-count">0</span>
+        </div>
+        <div class="card-body" id="audit-list">
+            <div class="empty-state">
+                <span class="empty-icon">◈</span>
+                <p>No audit entries recorded yet.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span>A2A MESSAGING ENGINE — SOVEREIGN AGENT OPERATIONS</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
