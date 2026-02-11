@@ -1,6 +1,6 @@
 // ===== CONFIGURATION =====
 // Change this to your live Render URL (no trailing slash)
-const API_URL = window.NEXT_PUBLIC_API_URL || 'https://a2a-messaging-engine.onrender.com';
+const API_URL = window.NEXT_PUBLIC_API_URL || 'https://a2a-engine.onrender.com';
 
 // Polling intervals (ms)
 const REVENUE_INTERVAL = 5000;
